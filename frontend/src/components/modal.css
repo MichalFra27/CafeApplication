@@ -1,0 +1,25 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background: white;
+    color: black;
+    padding: 24px;
+    border-radius: 8px;
+
+}
+
+.form {
+    background: lightblue;
+    padding: 24px;
+    box-shadow: 20px;
+    width: 400px;
+    margin: 20px auto; 
+    border: 10px solid #ccc;
+}
