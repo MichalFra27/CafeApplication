@@ -1,0 +1,11 @@
+version: "29"
+services:
+  backend:
+    image: nginx
+    ports:
+      - "8081:80"
+    restart: always
+  frontend:
+    image: nginx
+    ports:
+      - "8082:80"
