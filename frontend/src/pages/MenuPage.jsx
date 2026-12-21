@@ -1,6 +1,7 @@
 import {useState, useEffect} from "react"
 import fetchAPI from "../api/client.js"
 import MenuNavbar from "../components/MenuNavbar.jsx"
+import Header from "../components/Header.jsx"
 
 function MenuPage() {
     // Before a category is selected all items are displayed
@@ -20,13 +21,22 @@ function MenuPage() {
     return (
     <>
     <MenuNavbar categories={categories} selectedCat={selected} onSelectCat={setSelected}/>
-    <ul>
-    {filteredItems.map((item) => (
-        <li key={item.item_id}>
-            {item.item_name} - {item.price}
-        </li>
-    ))}
-    </ul>
+    <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {filteredItems.map((item) => (
+    <li key={item.item_id} className="flex flex-col gap-1.5 rounded-2xl border border-[#E9D5B0] bg-white p-5">
+      <span className="text-xs font-semibold uppercase tracking-widest text-[#8A4A17]">{item.category}</span>
+      <span className="font-serif text-xl font-semibold">{item.item_name}</span>
+      <ul className="mt-2 flex flex-col gap-1">
+        {item.variants.map((variant) => (
+            <li key={variant.variant_id} className="flex justify-between gap-4">
+                <span>{item.variants.length > 1 ? variant.variant_name : ""}</span>
+                <span className="font-semibold">£{variant.price}</span>
+            </li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ul>
     </>
     );
 }
