@@ -1,1 +1,13 @@
+# Python / Django
+__pycache__/
+*.pyc
+db.sqlite3
+venv/
+.venv/
+
+# Secrets
 .env
+
+# Frontend
+node_modules/
+dist/
